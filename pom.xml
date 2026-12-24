@@ -11,13 +11,19 @@
 	<parent>
 		<groupId>org.springframework.boot</groupId>
 		<artifactId>spring-boot-starter-parent</artifactId>
-		<version>3.2.1</version>
+		<version>3.5.16</version>
 		<relativePath/>
 	</parent>
 	<properties>
 		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
 		<project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
 		<java.version>17</java.version>
+		<!-- Security fixes newer than the versions Spring Boot 3.5.16 brings -->
+		<tomcat.version>10.1.63</tomcat.version>
+		<jackson-bom.version>2.21.10</jackson-bom.version>
+		<netty.version>4.1.142.Final</netty.version>
+		<rabbit-amqp-client.version>5.39.0</rabbit-amqp-client.version>
+		<log4j2.version>2.25.6</log4j2.version>
 	</properties>
 	<dependencies>
 		<!-- em prod

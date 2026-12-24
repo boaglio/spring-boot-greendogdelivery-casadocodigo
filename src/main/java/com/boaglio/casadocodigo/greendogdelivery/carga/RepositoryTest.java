@@ -5,6 +5,7 @@ import com.boaglio.casadocodigo.greendogdelivery.domain.Cliente;
 import com.boaglio.casadocodigo.greendogdelivery.domain.Item;
 import com.boaglio.casadocodigo.greendogdelivery.domain.Pedido;
 import com.boaglio.casadocodigo.greendogdelivery.repository.ClienteRepository;
+import com.boaglio.casadocodigo.greendogdelivery.repository.ItemRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -13,6 +14,7 @@ import org.springframework.boot.ApplicationRunner;
 import org.springframework.stereotype.Component;
 
 import java.util.ArrayList;
+import java.util.List;
 
 @Component
 public class RepositoryTest
@@ -21,30 +23,25 @@ public class RepositoryTest
 
 	Logger logger = LoggerFactory.getLogger(ApplicationRunner.class.getSimpleName());
 
-	private static final long ID_CLIENTE_FERNANDO = 11L;
-	private static final long ID_CLIENTE_ZE_PEQUENO = 22L;
-
-	private static final long ID_ITEM1 = 100L;
-	private static final long ID_ITEM2 = 101L;
-	private static final long ID_ITEM3 = 102L;
-
-	private static final long ID_PEDIDO1 = 1000L;
-	private static final long ID_PEDIDO2 = 1001L;
-	private static final long ID_PEDIDO3 = 1002L;
-
 	@Autowired
 	private ClienteRepository clienteRepository;
+
+	@Autowired
+	private ItemRepository itemRepository;
 
 	@Override
 	public void run(ApplicationArguments applicationArguments) throws Exception {
 
 		logger.info(">>> Iniciando carga de dados...");
-		var fernando = new Cliente(ID_CLIENTE_FERNANDO,"Fernando Boaglio","Sampa");
-		var zePequeno = new Cliente(ID_CLIENTE_ZE_PEQUENO,"Zé Pequeno","Cidade de Deus");
+		var fernando = new Cliente(null,"Fernando Boaglio","Sampa");
+		var zePequeno = new Cliente(null,"Zé Pequeno","Cidade de Deus");
 
-		var dog1 = new Item(ID_ITEM1,"Green Dog tradicional",25d);
-		var dog2 = new Item(ID_ITEM2,"Green Dog tradicional picante",27d);
-		var dog3 = new Item(ID_ITEM3,"Green Dog max salada",30d);
+		var dog1 = new Item(null,"Green Dog tradicional",25d);
+		var dog2 = new Item(null,"Green Dog tradicional picante",27d);
+		var dog3 = new Item(null,"Green Dog max salada",30d);
+
+		// os ids sao gerados pelo banco, na ordem em que os registros sao gravados
+		itemRepository.saveAll(List.of(dog2,dog3,dog1));
 
 		var listaPedidoFernando1 = new ArrayList<Item>();
 		listaPedidoFernando1.add(dog1);
@@ -53,10 +50,10 @@ public class RepositoryTest
 		listaPedidoZePequeno1.add(dog2);
 		listaPedidoZePequeno1.add(dog3);
 
-		var pedidoDoFernando = new Pedido(ID_PEDIDO1,fernando,listaPedidoFernando1,dog1.getPreco(),FluxoPedido.CHEGOU_NA_COZINHA.name() );
+		var pedidoDoFernando = new Pedido(null,fernando,listaPedidoFernando1,dog1.getPreco(),FluxoPedido.CHEGOU_NA_COZINHA.name() );
 		fernando.novoPedido(pedidoDoFernando);
 
-		var pedidoDoZepequeno = new Pedido(ID_PEDIDO2,zePequeno,listaPedidoZePequeno1, dog2.getPreco()+dog3.getPreco(),FluxoPedido.CHEGOU_NA_COZINHA.name());
+		var pedidoDoZepequeno = new Pedido(null,zePequeno,listaPedidoZePequeno1, dog2.getPreco()+dog3.getPreco(),FluxoPedido.CHEGOU_NA_COZINHA.name());
 		zePequeno.novoPedido(pedidoDoZepequeno);
 
 		logger.info(">>> Pedido 1 - Fernando : "+ pedidoDoFernando);
@@ -67,7 +64,7 @@ public class RepositoryTest
 
 		var listaPedidoFernando2 = new ArrayList<Item>();
 		listaPedidoFernando2.add(dog2);
-		var pedido2DoFernando  = new Pedido(ID_PEDIDO3,fernando,listaPedidoFernando2,dog2.getPreco(),FluxoPedido.CHEGOU_NA_COZINHA.name());
+		var pedido2DoFernando  = new Pedido(null,fernando,listaPedidoFernando2,dog2.getPreco(),FluxoPedido.CHEGOU_NA_COZINHA.name());
 		fernando.novoPedido(pedido2DoFernando);
 		clienteRepository.saveAndFlush(fernando);
 		logger.info(">>> Pedido 2 - Fernando : "+ pedido2DoFernando);
